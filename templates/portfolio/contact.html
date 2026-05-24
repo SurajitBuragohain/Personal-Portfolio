@@ -1,0 +1,39 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Contact | Surajit Buragohain{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="eyebrow">Contact</p>
+    <h1>Have a project or role in mind? Send a message.</h1>
+</section>
+
+<section class="section contact-layout">
+    <div class="contact-info">
+        <h2>Let us talk</h2>
+        <p>Use the form and your message will be saved in the Django admin as a contact lead.</p>
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+
+    <form class="contact-form" method="post" novalidate>
+        {% csrf_token %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">
+                <span>{{ field.label }}</span>
+                {{ field }}
+                {% for error in field.errors %}
+                    <small>{{ error }}</small>
+                {% endfor %}
+            </label>
+        {% endfor %}
+        <button class="button primary" type="submit">Send Message</button>
+    </form>
+</section>
+{% endblock %}

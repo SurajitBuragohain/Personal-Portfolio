@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Projects | Surajit Buragohain{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <p class="eyebrow">Projects</p>
+    <h1>Selected work with clickable GitHub and live project links.</h1>
+</section>
+
+<section class="section">
+    <div class="project-grid">
+        {% for project in projects %}
+            <article class="project-card">
+                <p class="stack">{{ project.stack }}</p>
+                <h2>{{ project.title }}</h2>
+                <p>{{ project.description }}</p>
+                <div class="project-links">
+                    <a href="{{ project.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="{{ project.live }}" target="_blank" rel="noreferrer">Live Demo</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

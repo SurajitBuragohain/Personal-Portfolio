@@ -1,0 +1,53 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Surajit Buragohain | Personal Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <p class="eyebrow">{{ profile.role }}</p>
+        <h1>Building practical web and Android projects with clean, usable interfaces.</h1>
+        <p class="hero-copy">
+            I work with Python, JavaScript, Kotlin, Firebase, and Django to create responsive projects that are easy to use and simple to maintain.
+        </p>
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'projects' %}">View Projects</a>
+            <a class="button secondary" href="{% url 'contact' %}">Contact Me</a>
+        </div>
+        <div class="social-row">
+            <a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-label="Developer workspace preview">
+        <div class="window-bar">
+            <span></span><span></span><span></span>
+        </div>
+        <pre><code>class Developer:
+    stack = ["Python", "Kotlin", "JS"]
+
+    def ship(self):
+        return "Useful digital products"</code></pre>
+    </div>
+</section>
+
+<section class="section band">
+    <div class="section-heading">
+        <p class="eyebrow">Featured work</p>
+        <h2>Projects that show practical programming and product-building skills.</h2>
+    </div>
+    <div class="project-grid compact">
+        {% for project in projects %}
+            <article class="project-card">
+                <p class="stack">{{ project.stack }}</p>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+                <div class="project-links">
+                    <a href="{{ project.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="{{ project.live }}" target="_blank" rel="noreferrer">Live Demo</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
